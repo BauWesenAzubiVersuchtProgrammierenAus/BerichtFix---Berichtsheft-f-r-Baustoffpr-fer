@@ -65,7 +65,7 @@ const defaultReportMeta = {
   yearOfTraining: "1. Ausbildungsjahr",
   weekRange: "09.03 bis 13.03",
   weekStart: "2026-03-09",
-  name: "Mohammed Amin Saidi El Hadri",
+  name: "Dein Name",
   job: "Baustoffprüfer"
 };
 
