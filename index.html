@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BerichtFix – Baustoffprüfer Berichtsheft</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#111827" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BerichtFix" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="splashScreen">
+    <div class="splash-inner">
+      <div class="splash-icon-wrap">
+        <img src="icons/icon-192.png" alt="BerichtFix Icon" class="splash-icon" />
+      </div>
+      <h1 class="splash-title">BerichtFix</h1>
+      <p class="splash-subtitle">Baustoffprüfer Berichtsheft</p>
+    </div>
+  </div>
+
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-icon-wrap">
+        <img src="icons/icon-192.png" alt="BerichtFix" class="brand-icon" />
+      </div>
+      <div>
+        <h1 id="appTitleTop">BerichtFix – Baustoffprüfer Berichtsheft</h1>
+        <p>Bausteine auswählen, Bericht automatisch formulieren und druckfertig ausgeben.</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-secondary" id="installBtn" hidden>App installieren</button>
+      <button class="btn btn-secondary" id="demoBtn">Demo laden</button>
+      <button class="btn btn-secondary" id="clearBtn">Leeren</button>
+      <button class="btn btn-secondary" id="saveReportBtn">Bericht speichern</button>
+      <button class="btn" id="printBtn">Drucken / PDF</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <main class="layout">
+      <section class="left-col no-print">
+        <div class="card">
+          <div class="card-header">
+            <h2>Wochenlogik</h2>
+            <p>Montag setzen, Datumsfelder automatisch füllen und direkt zur nächsten Woche springen.</p>
+          </div>
+          <div class="card-body grid-3">
+            <div class="field">
+              <label for="weekStart">Montag der Woche</label>
+              <input type="date" id="weekStart" />
+            </div>
+            <div class="field action-field">
+              <button class="btn btn-secondary" id="applyWeekBtn">Woche anwenden</button>
+            </div>
+            <div class="field action-field">
+              <button class="btn btn-secondary" id="nextWeekBtn">Nächste Woche</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Berichtsdaten</h2>
+            <p>Grunddaten für deinen Ausbildungsnachweis.</p>
+          </div>
+          <div class="card-body grid-2">
+            <div class="field">
+              <label for="appTitle">App-Name</label>
+              <input id="appTitle" />
+            </div>
+            <div class="field">
+              <label for="reportNumber">Berichtsnummer</label>
+              <input id="reportNumber" />
+            </div>
+            <div class="field">
+              <label for="yearOfTraining">Ausbildungsjahr</label>
+              <input id="yearOfTraining" />
+            </div>
+            <div class="field">
+              <label for="weekRange">Ausbildungswoche</label>
+              <input id="weekRange" />
+            </div>
+            <div class="field">
+              <label for="job">Fachgebiet</label>
+              <input id="job" />
+            </div>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Status</h2>
+            <p>Autosave und Plausibilitätsprüfung für deinen Bericht.</p>
+          </div>
+          <div class="card-body stack">
+            <div class="status ok" id="autosaveStatus">✓ automatisch gespeichert</div>
+            <div class="status warn" id="warningsBox">Keine Auffälligkeiten gefunden.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Tage bearbeiten</h2>
+            <p>Datum setzen, passende Bausteine auswählen und optional eigene Ergänzungen ergänzen.</p>
+          </div>
+          <div class="card-body">
+            <div class="tabs" id="dayTabs"></div>
+
+            <div class="editor-grid">
+              <div>
+                <div class="field">
+                  <label for="dayDate">Datum</label>
+                  <input id="dayDate" placeholder="z. B. 09.03" />
+                </div>
+
+                <div class="field top-gap">
+                  <label for="dayNotes">Eigene Ergänzung</label>
+                  <textarea id="dayNotes" placeholder="Optional: zusätzliche Details für diesen Tag"></textarea>
+                </div>
+
+                <div id="dayWarning" class="status warn hidden top-gap"></div>
+              </div>
+
+              <div>
+                <div class="template-list-header">
+                  <strong>Bausteine</strong>
+                  <span class="pill" id="selectedCount">0 ausgewählt</span>
+                </div>
+
+                <div class="template-list" id="dayTemplateList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header split-header">
+            <div>
+              <h2>Bausteinbibliothek</h2>
+              <p>Baustoffprüfer-Bausteine hinzufügen, bearbeiten oder löschen.</p>
+            </div>
+            <button class="btn" id="newTemplateBtn">Neuer Baustein</button>
+          </div>
+          <div class="card-body">
+            <div class="template-cards" id="templateCards"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Gespeicherte Berichte</h2>
+            <p>Frühere Wochen direkt wieder laden oder aus der Sammlung entfernen.</p>
+          </div>
+          <div class="card-body">
+            <div class="archive-list" id="reportArchive"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-col">
+        <div class="preview-wrap">
+          <div class="card preview-card">
+            <div class="card-header no-print">
+              <h2>Vorschau</h2>
+              <p>So sieht dein Ausbildungsnachweis aktuell aus.</p>
+            </div>
+            <div class="card-body preview-body">
+              <div class="paper">
+                <div class="paper-title" id="paperAppTitle">BerichtFix – Baustoffprüfer Berichtsheft</div>
+
+                <h2 id="paperReportTitle">Ausbildungsnachweis Nr. 23</h2>
+                <div class="paper-muted" id="paperYear">1. Ausbildungsjahr</div>
+
+                <hr />
+
+                <div class="paper-meta">
+                  <div><strong>Ausbildungswoche vom </strong><span id="paperWeekRange"></span></div>
+                  <div><strong>Name: </strong><span id="paperName"></span></div>
+                  <div><strong>Ausbildungsstelle/Fachgebiet: </strong><span id="paperJob"></span></div>
+                </div>
+
+                <hr />
+
+                <div class="section-title">Betriebliche Tätigkeit</div>
+                <div class="paper-text" id="paperText">Noch kein Inhalt ausgewählt.</div>
+
+                <hr />
+
+                <div class="section-title">Dienstbegleitende Unterweisung</div>
+                <div class="blank-box"></div>
+
+                <div class="section-title top-gap">Berufsschule / Verwaltungsseminar</div>
+                <div class="blank-box"></div>
+
+                <div class="signatures">
+                  <div>
+                    <div class="sig-line"></div>
+                    <div>Ausbilder / Datum</div>
+                  </div>
+                  <div>
+                    <div class="sig-line"></div>
+                    <div>Auszubildender / Datum</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="selected-box no-print">
+                <div class="selected-title">Gerade ausgewählt für <span id="selectedDayLabel">Montag</span></div>
+                <div class="selected-badges" id="selectedBadges">
+                  <span class="muted">Noch keine Bausteine gewählt.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden no-print" id="templateModalBackdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Baustein hinzufügen</div>
+        <p>Neue Textbausteine anlegen oder bestehende anpassen.</p>
+      </div>
+
+      <div class="modal-body">
+        <div class="grid-2">
+          <div class="field">
+            <label for="modalCategory">Kategorie</label>
+            <select id="modalCategory"></select>
+          </div>
+
+          <div class="field hidden" id="customCategoryWrap">
+            <label for="modalCustomCategory">Neuer Kategoriename</label>
+            <input id="modalCustomCategory" placeholder="z. B. Asphalt oder Baustelle" />
+          </div>
+
+          <div class="field">
+            <label for="modalTitleInput">Titel</label>
+            <input id="modalTitleInput" />
+          </div>
+
+          <div class="field">
+            <label for="modalShortMode">Kurzmodus</label>
+            <select id="modalShortMode">
+              <option value="false">Nein</option>
+              <option value="true">Ja</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field top-gap">
+          <label for="modalText">Text</label>
+          <textarea id="modalText" class="modal-textarea"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-secondary" id="closeModalBtn">Abbrechen</button>
+        <button class="btn" id="saveTemplateModalBtn">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
